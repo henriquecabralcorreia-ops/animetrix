@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animatrix V2 — Catálogo de Animes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;700&family=Saira+Condensed:wght@300;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-main">ANIMATRIX</span>
+        <span class="logo-sub">V2 CATALOG</span>
+      </div>
+      <p class="header-tagline">Seu universo otaku, organizado.</p>
+    </div>
+    <div class="header-scanlines"></div>
+  </header>
+
+  <section class="age-gate" id="ageGate">
+    <div class="age-gate-box">
+      <div class="age-icon">🎌</div>
+      <h2>Qual é a sua idade?</h2>
+      <p>Usamos isso para filtrar conteúdo restrito.</p>
+      <div class="age-input-row">
+        <input type="number" id="ageInput" min="1" max="120" placeholder="Ex: 17" />
+        <button id="ageBtn" onclick="confirmarIdade()">Entrar</button>
+      </div>
+      <span id="ageError" class="age-error"></span>
+    </div>
+  </section>
+
+  <main class="main-content" id="mainContent" style="display:none;">
+
+    <div class="controls-bar">
+      <div class="user-badge" id="userBadge"></div>
+      <div class="filters">
+        <select id="filtroGenero" onchange="renderCatalogo()">
+          <option value="">Todos os gêneros</option>
+        </select>
+        <select id="filtroNota" onchange="renderCatalogo()">
+          <option value="">Qualquer nota</option>
+          <option value="9">Nota ≥ 9</option>
+          <option value="8">Nota ≥ 8</option>
+        </select>
+        <span class="counter" id="contador"></span>
+      </div>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Animatrix V2 &mdash; Atividade SENAI &bull; Desenvolvimento Web Front-End &bull; 1º Semestre</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
